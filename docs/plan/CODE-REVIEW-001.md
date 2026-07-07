@@ -1,6 +1,6 @@
 # CODE-REVIEW-001 — Address code review findings
 
-**Status:** TODO
+**Status:** IN PROGRESS
 **Type:** CODE-REVIEW (multi-phase; each finding is one phase, ordered highest-severity first)
 **Branches (at /build time, one per phase):** `review/code-review-001-phaseNN-<slug>`
 **Version:** bump library to **2.0.0** (breaking changes accepted). The bump lands with the

@@ -7,7 +7,7 @@
         <Copyright>Copyright © 2025 Josué Clément</Copyright>
         <PackageId>NLogLoggerBuilder</PackageId>
         <Title>NLog logger builder</Title>
-        <Version>1.2.0</Version>
+        <Version>2.0.0</Version>
         <Description>.NET library that build NLog logger for Microsoft.Extensions.Logging</Description>
         <PackageTags>nlogloggerbuilder nlog logging open-source</PackageTags>
         <PackageReadmeFile>README.md</PackageReadmeFile>

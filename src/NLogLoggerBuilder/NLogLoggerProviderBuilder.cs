@@ -23,32 +23,34 @@ public class NLogLoggerProviderBuilder
     public static string DefaultLayout => "${longdate} | ${level:uppercase=true} | ${message} | ThreadId=${threadid} | ${callsite:className=false:fileName=true:includeSourcePath=false:methodName=true} | GCTotalMemory=${gc:property=TotalMemory}${onexception:inner= | ${exception:format=ToString}}";
 
     /// <summary>
-    /// Build an <see cref="ILogger"/> with added targets
+    /// Build a disposable <see cref="NLogLoggerHandle"/> with added targets. Dispose the handle to
+    /// flush buffered targets and shut the logger down.
     /// </summary>
     /// <param name="name">Logger name</param>
-    /// <returns><see cref="ILogger"/></returns>
-    /// <exception cref="InvalidOperationException"></exception>
-    public ILogger BuildLogger(string name)
+    /// <returns><see cref="NLogLoggerHandle"/> owning the built logger's lifetime</returns>
+    /// <exception cref="InvalidOperationException">No target has been added.</exception>
+    public NLogLoggerHandle BuildLogger(string name)
     {
         if (!_loggingConfiguration.AllTargets.Any())
             throw new InvalidOperationException("No target has been added");
-        
+
         _logFactory.Setup().LoadConfiguration(_loggingConfiguration);
         var provider = new NLogLoggerProvider(new NLogProviderOptions(), _logFactory);
-        return provider.CreateLogger(name);
+        return new NLogLoggerHandle(_logFactory, provider, provider.CreateLogger(name));
     }
 
     /// <summary>
-    /// Build an <see cref="ILogger"/> from NLog configuration file
+    /// Build a disposable <see cref="NLogLoggerHandle"/> from an NLog configuration file. Dispose the
+    /// handle to flush buffered targets and shut the logger down.
     /// </summary>
     /// <param name="name">Logger name</param>
     /// <param name="configFilePath">NLog configuration file path</param>
-    /// <returns><see cref="ILogger"/></returns>
-    public ILogger BuildLoggerFromConfigFile(string name, string configFilePath)
+    /// <returns><see cref="NLogLoggerHandle"/> owning the built logger's lifetime</returns>
+    public NLogLoggerHandle BuildLoggerFromConfigFile(string name, string configFilePath)
     {
         _logFactory.Setup().LoadConfigurationFromFile(configFilePath);
         var provider = new NLogLoggerProvider(new NLogProviderOptions(), _logFactory);
-        return provider.CreateLogger(name);
+        return new NLogLoggerHandle(_logFactory, provider, provider.CreateLogger(name));
     }
 
     /// <summary>
