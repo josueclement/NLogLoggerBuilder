@@ -6,7 +6,7 @@ Status vocabulary: `TODO`, `IN PROGRESS`, `DONE`, `ABANDONED`.
 
 | ID              | Title                                      | Status | Plan                         |
 |-----------------|--------------------------------------------|--------|------------------------------|
-| FEATURE-001     | Repo restructure to house .NET standard    | TODO   | docs/plan/FEATURE-001.md     |
+| FEATURE-001     | Repo restructure to house .NET standard    | DONE   | docs/plan/FEATURE-001.md     |
 | CODE-REVIEW-001 | Address code review findings               | TODO   | docs/plan/CODE-REVIEW-001.md |
 | - PHASE01       | [High] H1 flush/dispose lifetime           | TODO   | (in CODE-REVIEW-001.md)      |
 | - PHASE02       | [Medium] M1 expose factory / ILogger&lt;T&gt; | TODO | (in CODE-REVIEW-001.md)      |

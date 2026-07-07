@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/NLogLoggerBuilder/NLogLoggerBuilder.csproj" />
+  <Project Path="tests/NLogLoggerBuilder.Tests/NLogLoggerBuilder.Tests.csproj" />
+</Solution>

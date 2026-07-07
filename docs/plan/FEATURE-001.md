@@ -1,6 +1,6 @@
 # FEATURE-001 — Repo restructure to house .NET standard
 
-**Status:** TODO
+**Status:** DONE
 **Type:** FEATURE (single-phase)
 **Branch (at /build time):** `feature/feature-001-house-standard-restructure`
 
