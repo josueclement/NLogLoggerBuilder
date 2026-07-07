@@ -10,7 +10,7 @@ Status vocabulary: `TODO`, `IN PROGRESS`, `DONE`, `ABANDONED`.
 | CODE-REVIEW-001 | Address code review findings               | IN PROGRESS | docs/plan/CODE-REVIEW-001.md |
 | - PHASE01       | [High] H1 flush/dispose lifetime           | DONE   | (in CODE-REVIEW-001.md)      |
 | - PHASE02       | [Medium] M1 expose factory / ILogger&lt;T&gt; | DONE | (in CODE-REVIEW-001.md)      |
-| - PHASE03       | [Medium] M3 argument validation            | TODO   | (in CODE-REVIEW-001.md)      |
+| - PHASE03       | [Medium] M3 argument validation            | DONE   | (in CODE-REVIEW-001.md)      |
 | - PHASE04       | [Medium] M4 build-once guard               | TODO   | (in CODE-REVIEW-001.md)      |
 | - PHASE05       | [Low] L1 logger-name scoping               | TODO   | (in CODE-REVIEW-001.md)      |
 | - PHASE06       | [Low] L3 docs polish                       | TODO   | (in CODE-REVIEW-001.md)      |

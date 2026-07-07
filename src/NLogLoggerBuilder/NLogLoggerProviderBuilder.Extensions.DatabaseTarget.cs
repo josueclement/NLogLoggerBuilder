@@ -18,11 +18,21 @@ public static class DatabaseTargetExtensions
     /// <param name="minLevel">Minimum log level</param>
     /// <param name="maxLevel">Maximum log level</param>
     /// <returns><see cref="NLogLoggerProviderBuilder"/></returns>
+    /// <exception cref="ArgumentNullException"><paramref name="builder"/>, <paramref name="name"/> or <paramref name="config"/> is <c>null</c>.</exception>
     public static NLogLoggerProviderBuilder AddDatabaseTarget(
         this NLogLoggerProviderBuilder builder,
         string name,
         Action<DatabaseTarget> config,
         LogLevel minLevel = LogLevel.Trace,
         LogLevel maxLevel = LogLevel.Critical)
-        => builder.AddTargetWithConfiguration(new DatabaseTarget(name), config, minLevel, maxLevel);
+    {
+        if (builder is null)
+            throw new ArgumentNullException(nameof(builder));
+        if (name is null)
+            throw new ArgumentNullException(nameof(name));
+        if (config is null)
+            throw new ArgumentNullException(nameof(config));
+
+        return builder.AddTargetWithConfiguration(new DatabaseTarget(name), config, minLevel, maxLevel);
+    }
 }

@@ -28,9 +28,13 @@ public class NLogLoggerProviderBuilder
     /// </summary>
     /// <param name="name">Logger name</param>
     /// <returns><see cref="NLogLoggerHandle"/> owning the built logger's lifetime</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="name"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">No target has been added.</exception>
     public NLogLoggerHandle BuildLogger(string name)
     {
+        if (name is null)
+            throw new ArgumentNullException(nameof(name));
+
         if (!_loggingConfiguration.AllTargets.Any())
             throw new InvalidOperationException("No target has been added");
 
@@ -46,8 +50,14 @@ public class NLogLoggerProviderBuilder
     /// <param name="name">Logger name</param>
     /// <param name="configFilePath">NLog configuration file path</param>
     /// <returns><see cref="NLogLoggerHandle"/> owning the built logger's lifetime</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="name"/> or <paramref name="configFilePath"/> is <c>null</c>.</exception>
     public NLogLoggerHandle BuildLoggerFromConfigFile(string name, string configFilePath)
     {
+        if (name is null)
+            throw new ArgumentNullException(nameof(name));
+        if (configFilePath is null)
+            throw new ArgumentNullException(nameof(configFilePath));
+
         _logFactory.Setup().LoadConfigurationFromFile(configFilePath);
         var provider = new NLogLoggerProvider(new NLogProviderOptions(), _logFactory);
         return new NLogLoggerHandle(_logFactory, provider, name);
@@ -60,13 +70,17 @@ public class NLogLoggerProviderBuilder
     /// <param name="minLevel">Minimum log level</param>
     /// <param name="maxLevel">Maximum log level</param>
     /// <typeparam name="T">Target type</typeparam>
+    /// <exception cref="ArgumentNullException"><paramref name="target"/> is <c>null</c>.</exception>
     public NLogLoggerProviderBuilder AddTarget<T>(
         T target,
         LogLevel minLevel = LogLevel.Trace,
         LogLevel maxLevel = LogLevel.Critical)
         where T : Target
     {
-        _loggingConfiguration.AddTarget(target); 
+        if (target is null)
+            throw new ArgumentNullException(nameof(target));
+
+        _loggingConfiguration.AddTarget(target);
         
         var rule = new LoggingRule(
             "*",
@@ -87,6 +101,7 @@ public class NLogLoggerProviderBuilder
     /// <param name="minLevel">Minimum log level</param>
     /// <param name="maxLevel">Maximum log level</param>
     /// <typeparam name="T">Target type</typeparam>
+    /// <exception cref="ArgumentNullException"><paramref name="target"/> or <paramref name="config"/> is <c>null</c>.</exception>
     public NLogLoggerProviderBuilder AddTargetWithConfiguration<T>(
         T target,
         Action<T> config,
@@ -94,6 +109,11 @@ public class NLogLoggerProviderBuilder
         LogLevel maxLevel = LogLevel.Critical)
         where T : Target
     {
+        if (target is null)
+            throw new ArgumentNullException(nameof(target));
+        if (config is null)
+            throw new ArgumentNullException(nameof(config));
+
         config.Invoke(target);
         return AddTarget(target, minLevel, maxLevel);
     }
