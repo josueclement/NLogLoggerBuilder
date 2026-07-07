@@ -12,10 +12,18 @@ namespace NLogLoggerBuilder;
 /// <summary>
 /// Builder class that creates loggers of type <see cref="ILogger"/> with NLog
 /// </summary>
+/// <remarks>
+/// A builder is <b>single-use</b>: add every target first, then call one of the <c>Build*</c> methods
+/// exactly once. Once a logger has been built the builder is sealed — any further <c>AddTarget</c>/
+/// <c>AddTargetWithConfiguration</c> call or a second <c>Build*</c> call throws
+/// <see cref="InvalidOperationException"/> rather than silently no-oping or re-loading configuration onto
+/// the already-built factory. To build another logger, create a new <see cref="NLogLoggerProviderBuilder"/>.
+/// </remarks>
 public class NLogLoggerProviderBuilder
 {
     private readonly LogFactory _logFactory = new();
     private readonly LoggingConfiguration _loggingConfiguration = new();
+    private bool _built;
 
     /// <summary>
     /// Gets the default layout
@@ -29,16 +37,21 @@ public class NLogLoggerProviderBuilder
     /// <param name="name">Logger name</param>
     /// <returns><see cref="NLogLoggerHandle"/> owning the built logger's lifetime</returns>
     /// <exception cref="ArgumentNullException"><paramref name="name"/> is <c>null</c>.</exception>
-    /// <exception cref="InvalidOperationException">No target has been added.</exception>
+    /// <exception cref="InvalidOperationException">No target has been added, or this builder has already
+    /// built a logger (a builder is single-use).</exception>
     public NLogLoggerHandle BuildLogger(string name)
     {
         if (name is null)
             throw new ArgumentNullException(nameof(name));
 
+        if (_built)
+            throw new InvalidOperationException(AlreadyBuiltMessage);
+
         if (!_loggingConfiguration.AllTargets.Any())
             throw new InvalidOperationException("No target has been added");
 
         _logFactory.Setup().LoadConfiguration(_loggingConfiguration);
+        _built = true;
         var provider = new NLogLoggerProvider(new NLogProviderOptions(), _logFactory);
         return new NLogLoggerHandle(_logFactory, provider, name);
     }
@@ -51,6 +64,8 @@ public class NLogLoggerProviderBuilder
     /// <param name="configFilePath">NLog configuration file path</param>
     /// <returns><see cref="NLogLoggerHandle"/> owning the built logger's lifetime</returns>
     /// <exception cref="ArgumentNullException"><paramref name="name"/> or <paramref name="configFilePath"/> is <c>null</c>.</exception>
+    /// <exception cref="InvalidOperationException">This builder has already built a logger (a builder is
+    /// single-use).</exception>
     public NLogLoggerHandle BuildLoggerFromConfigFile(string name, string configFilePath)
     {
         if (name is null)
@@ -58,7 +73,11 @@ public class NLogLoggerProviderBuilder
         if (configFilePath is null)
             throw new ArgumentNullException(nameof(configFilePath));
 
+        if (_built)
+            throw new InvalidOperationException(AlreadyBuiltMessage);
+
         _logFactory.Setup().LoadConfigurationFromFile(configFilePath);
+        _built = true;
         var provider = new NLogLoggerProvider(new NLogProviderOptions(), _logFactory);
         return new NLogLoggerHandle(_logFactory, provider, name);
     }
@@ -71,6 +90,8 @@ public class NLogLoggerProviderBuilder
     /// <param name="maxLevel">Maximum log level</param>
     /// <typeparam name="T">Target type</typeparam>
     /// <exception cref="ArgumentNullException"><paramref name="target"/> is <c>null</c>.</exception>
+    /// <exception cref="InvalidOperationException">This builder has already built a logger (a builder is
+    /// single-use); no further targets can be added.</exception>
     public NLogLoggerProviderBuilder AddTarget<T>(
         T target,
         LogLevel minLevel = LogLevel.Trace,
@@ -79,6 +100,9 @@ public class NLogLoggerProviderBuilder
     {
         if (target is null)
             throw new ArgumentNullException(nameof(target));
+
+        if (_built)
+            throw new InvalidOperationException(AlreadyBuiltMessage);
 
         _loggingConfiguration.AddTarget(target);
         
@@ -102,6 +126,8 @@ public class NLogLoggerProviderBuilder
     /// <param name="maxLevel">Maximum log level</param>
     /// <typeparam name="T">Target type</typeparam>
     /// <exception cref="ArgumentNullException"><paramref name="target"/> or <paramref name="config"/> is <c>null</c>.</exception>
+    /// <exception cref="InvalidOperationException">This builder has already built a logger (a builder is
+    /// single-use); no further targets can be added.</exception>
     public NLogLoggerProviderBuilder AddTargetWithConfiguration<T>(
         T target,
         Action<T> config,
@@ -114,9 +140,16 @@ public class NLogLoggerProviderBuilder
         if (config is null)
             throw new ArgumentNullException(nameof(config));
 
+        if (_built)
+            throw new InvalidOperationException(AlreadyBuiltMessage);
+
         config.Invoke(target);
         return AddTarget(target, minLevel, maxLevel);
     }
+
+    private const string AlreadyBuiltMessage =
+        "This builder has already built a logger; a builder is single-use. " +
+        "Create a new NLogLoggerProviderBuilder to build another logger.";
 
     private static NLog.LogLevel ConvertToNLogLevel(LogLevel logLevel) => logLevel switch
     {
