@@ -88,30 +88,35 @@ public class NLogLoggerProviderBuilder
     /// <param name="target">Target to register</param>
     /// <param name="minLevel">Minimum log level</param>
     /// <param name="maxLevel">Maximum log level</param>
+    /// <param name="loggerNamePattern">Logger name pattern the rule matches; defaults to <c>"*"</c>
+    /// (all logger names). Uses NLog wildcard syntax (e.g. <c>"MyApp.*"</c>).</param>
     /// <typeparam name="T">Target type</typeparam>
-    /// <exception cref="ArgumentNullException"><paramref name="target"/> is <c>null</c>.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="target"/> or <paramref name="loggerNamePattern"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">This builder has already built a logger (a builder is
     /// single-use); no further targets can be added.</exception>
     public NLogLoggerProviderBuilder AddTarget<T>(
         T target,
         LogLevel minLevel = LogLevel.Trace,
-        LogLevel maxLevel = LogLevel.Critical)
+        LogLevel maxLevel = LogLevel.Critical,
+        string loggerNamePattern = "*")
         where T : Target
     {
         if (target is null)
             throw new ArgumentNullException(nameof(target));
+        if (loggerNamePattern is null)
+            throw new ArgumentNullException(nameof(loggerNamePattern));
 
         if (_built)
             throw new InvalidOperationException(AlreadyBuiltMessage);
 
         _loggingConfiguration.AddTarget(target);
-        
+
         var rule = new LoggingRule(
-            "*",
+            loggerNamePattern,
             ConvertToNLogLevel(minLevel),
             ConvertToNLogLevel(maxLevel),
             target);
-        
+
         _loggingConfiguration.AddRule(rule);
 
         return this;
@@ -124,15 +129,18 @@ public class NLogLoggerProviderBuilder
     /// <param name="config">Target's configuration method</param>
     /// <param name="minLevel">Minimum log level</param>
     /// <param name="maxLevel">Maximum log level</param>
+    /// <param name="loggerNamePattern">Logger name pattern the rule matches; defaults to <c>"*"</c>
+    /// (all logger names). Uses NLog wildcard syntax (e.g. <c>"MyApp.*"</c>).</param>
     /// <typeparam name="T">Target type</typeparam>
-    /// <exception cref="ArgumentNullException"><paramref name="target"/> or <paramref name="config"/> is <c>null</c>.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="target"/>, <paramref name="config"/> or <paramref name="loggerNamePattern"/> is <c>null</c>.</exception>
     /// <exception cref="InvalidOperationException">This builder has already built a logger (a builder is
     /// single-use); no further targets can be added.</exception>
     public NLogLoggerProviderBuilder AddTargetWithConfiguration<T>(
         T target,
         Action<T> config,
         LogLevel minLevel = LogLevel.Trace,
-        LogLevel maxLevel = LogLevel.Critical)
+        LogLevel maxLevel = LogLevel.Critical,
+        string loggerNamePattern = "*")
         where T : Target
     {
         if (target is null)
@@ -144,7 +152,7 @@ public class NLogLoggerProviderBuilder
             throw new InvalidOperationException(AlreadyBuiltMessage);
 
         config.Invoke(target);
-        return AddTarget(target, minLevel, maxLevel);
+        return AddTarget(target, minLevel, maxLevel, loggerNamePattern);
     }
 
     private const string AlreadyBuiltMessage =

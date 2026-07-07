@@ -12,7 +12,7 @@ Status vocabulary: `TODO`, `IN PROGRESS`, `DONE`, `ABANDONED`.
 | - PHASE02       | [Medium] M1 expose factory / ILogger&lt;T&gt; | DONE | (in CODE-REVIEW-001.md)      |
 | - PHASE03       | [Medium] M3 argument validation            | DONE   | (in CODE-REVIEW-001.md)      |
 | - PHASE04       | [Medium] M4 build-once guard               | DONE   | (in CODE-REVIEW-001.md)      |
-| - PHASE05       | [Low] L1 logger-name scoping               | TODO   | (in CODE-REVIEW-001.md)      |
+| - PHASE05       | [Low] L1 logger-name scoping               | DONE   | (in CODE-REVIEW-001.md)      |
 | - PHASE06       | [Low] L3 docs polish                       | TODO   | (in CODE-REVIEW-001.md)      |
 
 ## Sequencing

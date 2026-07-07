@@ -17,14 +17,17 @@ public static class DatabaseTargetExtensions
     /// <param name="config">Target's configuration method</param>
     /// <param name="minLevel">Minimum log level</param>
     /// <param name="maxLevel">Maximum log level</param>
+    /// <param name="loggerNamePattern">Logger name pattern the rule matches; defaults to <c>"*"</c>
+    /// (all logger names). Uses NLog wildcard syntax (e.g. <c>"MyApp.*"</c>).</param>
     /// <returns><see cref="NLogLoggerProviderBuilder"/></returns>
-    /// <exception cref="ArgumentNullException"><paramref name="builder"/>, <paramref name="name"/> or <paramref name="config"/> is <c>null</c>.</exception>
+    /// <exception cref="ArgumentNullException"><paramref name="builder"/>, <paramref name="name"/>, <paramref name="config"/> or <paramref name="loggerNamePattern"/> is <c>null</c>.</exception>
     public static NLogLoggerProviderBuilder AddDatabaseTarget(
         this NLogLoggerProviderBuilder builder,
         string name,
         Action<DatabaseTarget> config,
         LogLevel minLevel = LogLevel.Trace,
-        LogLevel maxLevel = LogLevel.Critical)
+        LogLevel maxLevel = LogLevel.Critical,
+        string loggerNamePattern = "*")
     {
         if (builder is null)
             throw new ArgumentNullException(nameof(builder));
@@ -33,6 +36,6 @@ public static class DatabaseTargetExtensions
         if (config is null)
             throw new ArgumentNullException(nameof(config));
 
-        return builder.AddTargetWithConfiguration(new DatabaseTarget(name), config, minLevel, maxLevel);
+        return builder.AddTargetWithConfiguration(new DatabaseTarget(name), config, minLevel, maxLevel, loggerNamePattern);
     }
 }

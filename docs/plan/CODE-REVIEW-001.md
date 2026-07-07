@@ -56,6 +56,7 @@ first breaking phase (PHASE01); PHASE06 finalizes release notes / migration docs
 
 ## PHASE05 — [Low] L1: logger-name scoping
 
+- **Status:** DONE
 - **Severity:** Low
 - **Location:** `src/NLogLoggerBuilder/NLogLoggerProviderBuilder.cs:70`
 - **Problem:** the `LoggingRule` name pattern is hardcoded to `"*"`; targets can only be

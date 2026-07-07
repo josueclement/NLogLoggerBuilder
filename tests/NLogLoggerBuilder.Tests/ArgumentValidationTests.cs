@@ -72,6 +72,26 @@ public sealed class ArgumentValidationTests
         Assert.Equal("config", ex.ParamName);
     }
 
+    [Fact]
+    public void AddTarget_NullLoggerNamePattern_ThrowsArgumentNullException()
+    {
+        NLogLoggerProviderBuilder builder = new();
+
+        ArgumentNullException ex = Assert.Throws<ArgumentNullException>(
+            () => builder.AddTarget(new NullTarget("t"), loggerNamePattern: null!));
+        Assert.Equal("loggerNamePattern", ex.ParamName);
+    }
+
+    [Fact]
+    public void AddTargetWithConfiguration_NullLoggerNamePattern_ThrowsArgumentNullException()
+    {
+        NLogLoggerProviderBuilder builder = new();
+
+        ArgumentNullException ex = Assert.Throws<ArgumentNullException>(
+            () => builder.AddTargetWithConfiguration(new NullTarget("t"), _ => { }, loggerNamePattern: null!));
+        Assert.Equal("loggerNamePattern", ex.ParamName);
+    }
+
     // --- Target extension methods (one test per extension, covering builder/name/config) ---
 
     [Fact]
