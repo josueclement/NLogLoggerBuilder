@@ -36,7 +36,7 @@ public class NLogLoggerProviderBuilder
 
         _logFactory.Setup().LoadConfiguration(_loggingConfiguration);
         var provider = new NLogLoggerProvider(new NLogProviderOptions(), _logFactory);
-        return new NLogLoggerHandle(_logFactory, provider, provider.CreateLogger(name));
+        return new NLogLoggerHandle(_logFactory, provider, name);
     }
 
     /// <summary>
@@ -50,7 +50,7 @@ public class NLogLoggerProviderBuilder
     {
         _logFactory.Setup().LoadConfigurationFromFile(configFilePath);
         var provider = new NLogLoggerProvider(new NLogProviderOptions(), _logFactory);
-        return new NLogLoggerHandle(_logFactory, provider, provider.CreateLogger(name));
+        return new NLogLoggerHandle(_logFactory, provider, name);
     }
 
     /// <summary>

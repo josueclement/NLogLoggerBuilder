@@ -9,7 +9,7 @@ Status vocabulary: `TODO`, `IN PROGRESS`, `DONE`, `ABANDONED`.
 | FEATURE-001     | Repo restructure to house .NET standard    | DONE   | docs/plan/FEATURE-001.md     |
 | CODE-REVIEW-001 | Address code review findings               | IN PROGRESS | docs/plan/CODE-REVIEW-001.md |
 | - PHASE01       | [High] H1 flush/dispose lifetime           | DONE   | (in CODE-REVIEW-001.md)      |
-| - PHASE02       | [Medium] M1 expose factory / ILogger&lt;T&gt; | TODO | (in CODE-REVIEW-001.md)      |
+| - PHASE02       | [Medium] M1 expose factory / ILogger&lt;T&gt; | DONE | (in CODE-REVIEW-001.md)      |
 | - PHASE03       | [Medium] M3 argument validation            | TODO   | (in CODE-REVIEW-001.md)      |
 | - PHASE04       | [Medium] M4 build-once guard               | TODO   | (in CODE-REVIEW-001.md)      |
 | - PHASE05       | [Low] L1 logger-name scoping               | TODO   | (in CODE-REVIEW-001.md)      |
